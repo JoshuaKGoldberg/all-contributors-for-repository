@@ -64,7 +64,8 @@
       "contributions": [
         "bug",
         "maintenance",
-        "code"
+        "code",
+        "ideas"
       ]
     },
     {
@@ -84,5 +85,6 @@
   ],
   "projectName": "all-contributors-for-repository",
   "projectOwner": "JoshuaKGoldberg",
-  "repoType": "github"
+  "repoType": "github",
+  "commitConvention": "angular"
 }
