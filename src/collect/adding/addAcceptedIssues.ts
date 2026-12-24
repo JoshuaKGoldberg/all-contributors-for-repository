@@ -21,7 +21,7 @@ export function addAcceptedIssues(
 			// 🐛 `bug`: anybody who filed an issue labeled as accepting PRs and a bug
 			[options.labelTypeBug, "bug"],
 			// - 📖 `doc`: authors of merged PRs that address issues labeled as docs
-			[options.labelTypeDocs, "docs"],
+			[options.labelTypeDocs, "doc"],
 			// 💡 `ideas`: anybody who filed an issue labeled as accepting PRs and a feature
 			[options.labelTypeIdeas, "ideas"],
 			// - 🔧 `tool`: authors of merged PRs that address issues labeled as tooling
