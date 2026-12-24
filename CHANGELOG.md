@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.0.1...1.0.2) (2026-12-24)
+
+### Bug Fixes
+
+- credit documentation issues as doc instead of docs ([#1455](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1455)) ([3313618](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/commit/3313618c62c2e7875e7aac5321cb3eecab71283a)), closes [#1454](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1454)
+
 ## [1.0.1](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.0.0...1.0.1) (2026-11-25)
 
 ### Bug Fixes
