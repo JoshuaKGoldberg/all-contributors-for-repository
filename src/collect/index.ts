@@ -32,8 +32,12 @@ export async function collect(
 	// 2. Process individual contributors from those events
 	const contributors = processContributors(issueEvents, repoEvents, options);
 
-	// Co-authors' logins are typed by hand, so casings from the API are preferred
-	for (const { user } of [...acceptedIssues, ...mergedPulls]) {
+	// Co-authors' logins may be typed by hand, so casings from the API are preferred
+	for (const user of [
+		...repoEvents.map((repoEvent) => repoEvent.actor),
+		...acceptedIssues.map((acceptedIssue) => acceptedIssue.user),
+		...mergedPulls.map((mergedPull) => mergedPull.user),
+	]) {
 		contributors.recordLogin(user?.login);
 	}
 
