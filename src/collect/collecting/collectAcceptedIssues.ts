@@ -12,18 +12,26 @@ export type AcceptedIssue = Awaited<
 export async function collectAcceptedIssues(
 	defaults: RequestDefaults,
 	octokit: PaginatingOctokit,
-	labelAcceptingPrs: string,
+	labelsAcceptingPrs: string[],
 	since?: Date,
 ) {
-	const issues = await paginate(
-		octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", {
-			...defaults,
-			labels: labelAcceptingPrs,
-			per_page: perPage,
-			...(since && { since: since.toISOString() }),
-			state: "all",
-		}),
+	// The API only returns issues with all of the requested labels, so finding
+	// issues with any of the labels takes separate requests for each label.
+	// Issues with multiple of the labels will be included multiple times.
+	const issuesByLabel = await Promise.all(
+		labelsAcceptingPrs.map(
+			async (labels) =>
+				await paginate(
+					octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", {
+						...defaults,
+						labels,
+						per_page: perPage,
+						...(since && { since: since.toISOString() }),
+						state: "all",
+					}),
+				),
+		),
 	);
 
-	return issues;
+	return issuesByLabel.flat();
 }

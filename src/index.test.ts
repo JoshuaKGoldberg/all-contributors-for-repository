@@ -119,4 +119,14 @@ describe("end-to-end", () => {
 			}
 		`);
 	});
+
+	test("an issue found under multiple accepting PRs labels is only included once", async () => {
+		const actual = await getAllContributorsForRepository({
+			labelAcceptingPrs: ["good first issue", "help wanted"],
+			owner: "TestOwner",
+			repo: "test-repository",
+		});
+
+		expect(actual).toMatchObject({ "accepted-issue-user": { bug: [111] } });
+	});
 });

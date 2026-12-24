@@ -4,10 +4,10 @@ import { AcceptedIssue } from "../collecting/collectAcceptedIssues.ts";
 import { addAcceptedIssues } from "./addAcceptedIssues.ts";
 
 const options = {
-	labelTypeBug: "labelTypeBug",
-	labelTypeDocs: "labelTypeDocs",
-	labelTypeIdeas: "labelTypeIdeas",
-	labelTypeTool: "labelTypeTool",
+	labelTypeBug: ["labelTypeBug"],
+	labelTypeDocs: ["labelTypeDocs"],
+	labelTypeIdeas: ["labelTypeIdeas"],
+	labelTypeTool: ["labelTypeTool"],
 };
 
 const login = "abc123";
@@ -35,7 +35,7 @@ describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a bug label", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [options.labelTypeBug],
+			labels: options.labelTypeBug,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -46,7 +46,7 @@ describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a docs label", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [options.labelTypeDocs],
+			labels: options.labelTypeDocs,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -57,7 +57,7 @@ describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a feature label", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [options.labelTypeIdeas],
+			labels: options.labelTypeIdeas,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -68,7 +68,7 @@ describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a tool label", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [options.labelTypeTool],
+			labels: options.labelTypeTool,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -79,7 +79,7 @@ describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a label object with a matching name", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [{ name: options.labelTypeBug }],
+			labels: [{ name: options.labelTypeBug[0] }],
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -91,7 +91,7 @@ describe(addAcceptedIssues, () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
 			body: `(mocked)`,
-			labels: [options.labelTypeTool],
+			labels: options.labelTypeTool,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
@@ -108,13 +108,51 @@ describe(addAcceptedIssues, () => {
 	it("doesn't call for co-authors when there is no issue body", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({
-			labels: [options.labelTypeTool],
+			labels: options.labelTypeTool,
 		});
 
 		addAcceptedIssues([issue], { add }, options);
 
 		expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "tool");
 		expect(add).toHaveBeenCalledTimes(1);
+	});
+
+	it.each(["bug", "regression"])(
+		"adds an issue when it has the %s label out of multiple bug labels",
+		(label) => {
+			const add = vi.fn();
+			const issue = createStubIssue({ labels: [label] });
+
+			addAcceptedIssues(
+				[issue],
+				{ add },
+				{ ...options, labelTypeBug: ["bug", "regression"] },
+			);
+
+			expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "bug");
+		},
+	);
+
+	it("adds an issue only once when it has multiple of the bug labels", () => {
+		const add = vi.fn();
+		const issue = createStubIssue({ labels: ["bug", "regression"] });
+
+		addAcceptedIssues(
+			[issue],
+			{ add },
+			{ ...options, labelTypeBug: ["bug", "regression"] },
+		);
+
+		expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "bug");
+	});
+
+	it("doesn't add an issue when there are no labels for its type", () => {
+		const add = vi.fn();
+		const issue = createStubIssue({ labels: options.labelTypeBug });
+
+		addAcceptedIssues([issue], { add }, { ...options, labelTypeBug: [] });
+
+		expect(add).not.toHaveBeenCalled();
 	});
 
 	it("doesn't add an issue when it has an unrelated label", () => {
