@@ -17,11 +17,11 @@ const defaultOptions = {
 export interface AllContributorsForRepositoryOptions {
 	auth?: string;
 	ignoredLogins: RegExp[];
-	labelAcceptingPrs: string;
-	labelTypeBug: string;
-	labelTypeDocs: string;
-	labelTypeIdeas: string;
-	labelTypeTool: string;
+	labelAcceptingPrs: string[];
+	labelTypeBug: string[];
+	labelTypeDocs: string[];
+	labelTypeIdeas: string[];
+	labelTypeTool: string[];
 	owner: string;
 	repo: string;
 	since?: Date;
@@ -39,29 +39,29 @@ export interface RawAllContributorsForRepositoryOptions {
 	ignoredLogins?: RegExp[];
 
 	/**
-	 * Label to indicate an issue is accepting pull requests.
+	 * Label(s) to indicate an issue is accepting pull requests.
 	 */
-	labelAcceptingPrs?: string;
+	labelAcceptingPrs?: string | string[];
 
 	/**
-	 * Label to indicate an issue is for a bug.
+	 * Label(s) to indicate an issue is for a bug.
 	 */
-	labelTypeBug?: string;
+	labelTypeBug?: string | string[];
 
 	/**
-	 * Label to indicate an issue is for documentation.
+	 * Label(s) to indicate an issue is for documentation.
 	 */
-	labelTypeDocs?: string;
+	labelTypeDocs?: string | string[];
 
 	/**
-	 * Label to indicate an issue is for a feature.
+	 * Label(s) to indicate an issue is for a feature.
 	 */
-	labelTypeIdeas?: string;
+	labelTypeIdeas?: string | string[];
 
 	/**
-	 * Label to indicate an issue is for tooling.
+	 * Label(s) to indicate an issue is for tooling.
 	 */
-	labelTypeTool?: string;
+	labelTypeTool?: string | string[];
 
 	/**
 	 * The owner of the repository to query, such as `"JoshuaKGoldberg"`.
@@ -86,14 +86,27 @@ export function fillInOptions(
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? defaultOptions.ignoredLogins,
-		labelAcceptingPrs:
+		labelAcceptingPrs: toArray(
 			rawOptions.labelAcceptingPrs ?? defaultOptions.labelAcceptingPrs,
-		labelTypeBug: rawOptions.labelTypeBug ?? defaultOptions.labelTypeBug,
-		labelTypeDocs: rawOptions.labelTypeDocs ?? defaultOptions.labelTypeDocs,
-		labelTypeIdeas: rawOptions.labelTypeIdeas ?? defaultOptions.labelTypeIdeas,
-		labelTypeTool: rawOptions.labelTypeTool ?? defaultOptions.labelTypeTool,
+		),
+		labelTypeBug: toArray(
+			rawOptions.labelTypeBug ?? defaultOptions.labelTypeBug,
+		),
+		labelTypeDocs: toArray(
+			rawOptions.labelTypeDocs ?? defaultOptions.labelTypeDocs,
+		),
+		labelTypeIdeas: toArray(
+			rawOptions.labelTypeIdeas ?? defaultOptions.labelTypeIdeas,
+		),
+		labelTypeTool: toArray(
+			rawOptions.labelTypeTool ?? defaultOptions.labelTypeTool,
+		),
 		owner: rawOptions.owner,
 		repo: rawOptions.repo,
 		since: rawOptions.since,
 	};
+}
+
+function toArray(value: string | string[]) {
+	return typeof value === "string" ? [value] : value;
 }

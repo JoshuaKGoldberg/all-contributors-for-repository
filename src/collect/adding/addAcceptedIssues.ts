@@ -17,7 +17,7 @@ export function addAcceptedIssues(
 			typeof label === "string" ? label : label.name,
 		);
 
-		for (const [labelType, contribution] of [
+		for (const [labelTypes, contribution] of [
 			// 🐛 `bug`: anybody who filed an issue labeled as accepting PRs and a bug
 			[options.labelTypeBug, "bug"],
 			// - 📖 `doc`: authors of merged PRs that address issues labeled as docs
@@ -27,7 +27,7 @@ export function addAcceptedIssues(
 			// - 🔧 `tool`: authors of merged PRs that address issues labeled as tooling
 			[options.labelTypeTool, "tool"],
 		] as const) {
-			if (!labels.some((label) => label === labelType)) {
+			if (!labelTypes.some((labelType) => labels.includes(labelType))) {
 				continue;
 			}
 

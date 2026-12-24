@@ -86,11 +86,11 @@ It additionally allows for the following optional options.
 - `auth` _(`string`)_: GitHub auth token to query the API with, if necessary for private repositories and/or to avoid rate limiting.
 - `ignoredLogins` _(`RegExp[]`)_: Regular expressions for usernames to ignore commits from, such as bot users.
   - Default: `[/\[bot\]$/i, /^allcontributors$/i, /^copilot$/i, /^dependabot$/i, /^renovate$/i]`
-- `labelAcceptingPrs` _(`string`)_: Label to indicate an issue is accepting pull requests.
-- `labelTypeBug` _(`string`)_: Label to indicate an issue is for a bug.
-- `labelTypeDocs` _(`string`)_: Label to indicate an issue is for documentation.
-- `labelTypeIdeas` _(`string`)_: Label to indicate an issue is for a feature.
-- `labelTypeTool` _(`string`)_: Label to indicate an issue is for tooling.
+- `labelAcceptingPrs` _(`string | string[]`)_: Label(s) to indicate an issue is accepting pull requests.
+- `labelTypeBug` _(`string | string[]`)_: Label(s) to indicate an issue is for a bug.
+- `labelTypeDocs` _(`string | string[]`)_: Label(s) to indicate an issue is for documentation.
+- `labelTypeIdeas` _(`string | string[]`)_: Label(s) to indicate an issue is for a feature.
+- `labelTypeTool` _(`string | string[]`)_: Label(s) to indicate an issue is for tooling.
 - `since` _(`Date`)_: Only include contributions made at or after this time.
   - Default: no limit; all available contributions are included.
   - Useful for repeated runs, to avoid re-requesting contributions that were already seen.
@@ -101,7 +101,7 @@ import { getAllContributorsForRepository } from "all-contributors-for-repository
 getAllContributorsForRepository({
 	auth: "abc123",
 	ignoredLogins: [/-it$/i],
-	labelAcceptingPrs: "help wanted",
+	labelAcceptingPrs: ["good first issue", "help wanted"],
 	labelTypeBug: "bug",
 	labelTypeDocs: "docs",
 	labelTypeIdeas: "feature",
@@ -109,6 +109,9 @@ getAllContributorsForRepository({
 	since: new Date("2026-01-01"),
 });
 ```
+
+Each `label*` option can be given an array to match issues that have any of those labels.
+An empty array matches no issues.
 
 ## Development
 

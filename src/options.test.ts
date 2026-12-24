@@ -20,11 +20,21 @@ describe(fillInOptions, () => {
 			    /\\^github-actions\\$/i,
 			    /\\^renovate\\$/i,
 			  ],
-			  "labelAcceptingPrs": "status: accepting prs",
-			  "labelTypeBug": "type: bug",
-			  "labelTypeDocs": "type: documentation",
-			  "labelTypeIdeas": "type: feature",
-			  "labelTypeTool": "area: tooling",
+			  "labelAcceptingPrs": [
+			    "status: accepting prs",
+			  ],
+			  "labelTypeBug": [
+			    "type: bug",
+			  ],
+			  "labelTypeDocs": [
+			    "type: documentation",
+			  ],
+			  "labelTypeIdeas": [
+			    "type: feature",
+			  ],
+			  "labelTypeTool": [
+			    "area: tooling",
+			  ],
 			  "owner": "fake-owner",
 			  "repo": "fake-repo",
 			  "since": undefined,
@@ -49,15 +59,45 @@ describe(fillInOptions, () => {
 			  "ignoredLogins": [
 			    /abc/i,
 			  ],
-			  "labelAcceptingPrs": "fake-label-accepting-prs",
-			  "labelTypeBug": "fake-label-type-bug",
-			  "labelTypeDocs": "fake-label-type-docs",
-			  "labelTypeIdeas": "type: feature",
-			  "labelTypeTool": "fake-label-type-tool",
+			  "labelAcceptingPrs": [
+			    "fake-label-accepting-prs",
+			  ],
+			  "labelTypeBug": [
+			    "fake-label-type-bug",
+			  ],
+			  "labelTypeDocs": [
+			    "fake-label-type-docs",
+			  ],
+			  "labelTypeIdeas": [
+			    "type: feature",
+			  ],
+			  "labelTypeTool": [
+			    "fake-label-type-tool",
+			  ],
 			  "owner": "fake-owner",
 			  "repo": "fake-repo",
 			  "since": undefined,
 			}
 		`);
+	});
+
+	it("doesn't split a label when it contains commas", () => {
+		const actual = fillInOptions({ labelAcceptingPrs: "a,b", owner, repo });
+
+		expect(actual.labelAcceptingPrs).toEqual(["a,b"]);
+	});
+
+	it("keeps arrays of labels when raw options provide them", () => {
+		const labels = {
+			labelAcceptingPrs: ["accepting-a", "accepting-b"],
+			labelTypeBug: ["bug-a", "bug-b"],
+			labelTypeDocs: ["docs-a", "docs-b"],
+			labelTypeIdeas: ["ideas-a", "ideas-b"],
+			labelTypeTool: [],
+		};
+
+		const actual = fillInOptions({ ...labels, owner, repo });
+
+		expect(actual).toMatchObject(labels);
 	});
 });
