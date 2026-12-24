@@ -16,17 +16,40 @@ const mockRequest = (url: string) => {
 						},
 						type: "Pull-Request-Review-Event",
 					},
+					{
+						actor: {
+							login: "Repo-Event-User",
+						},
+						type: "WatchEvent",
+					},
 				],
 			};
 		case "GET /repos/{owner}/{repo}/issues":
 			return {
 				data: [
 					{
+						body: [
+							"Co-authored-by: @later-issue-user",
+							"Co-authored-by: @merged-pull-user",
+							"Co-authored-by: @repo-event-user",
+						].join("\n"),
 						labels: ["type: bug"],
 						number: 111,
 						user: {
 							login: "Accepted-Issue-User",
 						},
+					},
+					{
+						labels: [],
+						number: 112,
+						user: {
+							login: "Later-Issue-User",
+						},
+					},
+					{
+						labels: [],
+						number: 113,
+						user: null,
 					},
 				],
 			};
@@ -101,19 +124,32 @@ describe("end-to-end", () => {
 
 		expect(actual).toMatchInlineSnapshot(`
 			{
-			  "accepted-issue-user": {
+			  "Accepted-Issue-User": {
 			    "bug": [
 			      111,
 			    ],
 			  },
-			  "issue-event-user": {
+			  "Issue-Event-User": {
 			    "maintenance": [
 			      222,
 			    ],
 			  },
-			  "merged-pull-user": {
+			  "Later-Issue-User": {
+			    "bug": [
+			      111,
+			    ],
+			  },
+			  "Merged-Pull-User": {
+			    "bug": [
+			      111,
+			    ],
 			    "code": [
 			      333,
+			    ],
+			  },
+			  "Repo-Event-User": {
+			    "bug": [
+			      111,
 			    ],
 			  },
 			}
@@ -127,6 +163,6 @@ describe("end-to-end", () => {
 			repo: "test-repository",
 		});
 
-		expect(actual).toMatchObject({ "accepted-issue-user": { bug: [111] } });
+		expect(actual).toMatchObject({ "Accepted-Issue-User": { bug: [111] } });
 	});
 });

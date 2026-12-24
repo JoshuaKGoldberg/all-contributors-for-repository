@@ -35,7 +35,7 @@ const contributors = await getAllContributorsForRepository({
 /*
 {
   john_reilly: [ 'bug', 'code' ],
-  joshuakgoldberg: [ 'maintenance', 'tool' ],
+  JoshuaKGoldberg: [ 'maintenance', 'tool' ],
 }
 */
 console.log(contributors);

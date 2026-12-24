@@ -38,6 +38,31 @@ describe(ContributorsCollection, () => {
 		});
 	});
 
+	it("combines contributions under the first casing when a login is added with different casings", () => {
+		const contributors = new ContributorsCollection();
+
+		contributors.add("AbcDef", 1, "bug");
+		contributors.add("abcdef", 2, "bug");
+		contributors.add("ABCDEF", 3, "code");
+
+		const actual = contributors.collect();
+
+		expect(actual).toEqual({ AbcDef: { bug: [1, 2], code: [3] } });
+	});
+
+	it("uses a recorded login's casing when contributions are added with a different casing", () => {
+		const contributors = new ContributorsCollection();
+
+		contributors.recordLogin("AbcDef");
+		contributors.recordLogin("Unused");
+		contributors.recordLogin(undefined);
+		contributors.add("abcdef", 1, "bug");
+
+		const actual = contributors.collect();
+
+		expect(actual).toEqual({ AbcDef: { bug: [1] } });
+	});
+
 	it("does not add a login contribution when the login matches an ignore regex", () => {
 		const contributors = new ContributorsCollection([/\[bot\]$/i]);
 

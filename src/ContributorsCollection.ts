@@ -16,6 +16,7 @@ export type ContributorContributions = Record<string, number[]>;
 export class ContributorsCollection {
 	#contributors: Record<string, Contributor> = {};
 	#ignoredLogins: RegExp[];
+	#loginCasings = new Map<string, string>();
 
 	constructor(ignoredLogins?: RegExp[]) {
 		this.#ignoredLogins = ignoredLogins ?? [];
@@ -26,12 +27,12 @@ export class ContributorsCollection {
 			return;
 		}
 
-		const loginNormalized = login.toLowerCase();
 		if (this.#ignoredLogins.some((pattern) => pattern.test(login))) {
 			return;
 		}
 
-		(this.#contributors[loginNormalized] ??= new Contributor()).add(
+		this.recordLogin(login);
+		(this.#contributors[login.toLowerCase()] ??= new Contributor()).add(
 			number,
 			type,
 		);
@@ -43,7 +44,7 @@ export class ContributorsCollection {
 				.map(
 					([login, contributor]) =>
 						[
-							login,
+							this.#loginCasings.get(login) ?? login,
 							Object.fromEntries(
 								Object.entries(contributor.contributions).map(
 									([type, numbers]) => [
@@ -56,5 +57,14 @@ export class ContributorsCollection {
 				)
 				.sort(([a], [b]) => a.localeCompare(b)),
 		);
+	}
+
+	/**
+	 * Sets the casing to collect a login's contributions under, if it doesn't have one yet.
+	 */
+	recordLogin(login: string | undefined) {
+		if (login && !this.#loginCasings.has(login.toLowerCase())) {
+			this.#loginCasings.set(login.toLowerCase(), login);
+		}
 	}
 }
