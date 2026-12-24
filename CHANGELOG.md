@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.1.0...1.1.1) (2026-12-24)
+
+### Bug Fixes
+
+- return logins with their original casing ([#1459](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1459)) ([6a058a0](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/commit/6a058a0e7a5bbe7f8c2335118a13cafd724f124b)), closes [#1458](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1458)
+
 ## [1.1.0](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.0.2...1.1.0) (2026-12-24)
 
 ### Features
