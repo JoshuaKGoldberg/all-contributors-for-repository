@@ -51,7 +51,7 @@ describe(addAcceptedIssues, () => {
 
 		addAcceptedIssues([issue], { add }, options);
 
-		expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "docs");
+		expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "doc");
 	});
 
 	it("adds an issue when it has a feature label", () => {
