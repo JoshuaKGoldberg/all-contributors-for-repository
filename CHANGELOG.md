@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.0.2...1.1.0) (2026-12-24)
+
+### Features
+
+- allow multiple labels per label option ([#1456](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1456)) ([08b77dc](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/commit/08b77dcdb2e61d479203bb6319ac37a396b21df7)), closes [#1453](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1453)
+
 ## [1.0.2](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.0.1...1.0.2) (2026-12-24)
 
 ### Bug Fixes
