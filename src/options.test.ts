@@ -81,6 +81,12 @@ describe(fillInOptions, () => {
 		`);
 	});
 
+	it("doesn't split a label when it contains commas", () => {
+		const actual = fillInOptions({ labelAcceptingPrs: "a,b", owner, repo });
+
+		expect(actual.labelAcceptingPrs).toEqual(["a,b"]);
+	});
+
 	it("keeps arrays of labels when raw options provide them", () => {
 		const labels = {
 			labelAcceptingPrs: ["accepting-a", "accepting-b"],

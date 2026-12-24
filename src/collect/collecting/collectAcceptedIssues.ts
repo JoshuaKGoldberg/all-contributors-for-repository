@@ -20,11 +20,11 @@ export async function collectAcceptedIssues(
 	// Issues with multiple of the labels will be included multiple times.
 	const issuesByLabel = await Promise.all(
 		labelsAcceptingPrs.map(
-			async (labels) =>
+			async (label) =>
 				await paginate(
 					octokit.paginate.iterator("GET /repos/{owner}/{repo}/issues", {
 						...defaults,
-						labels,
+						labels: label,
 						per_page: perPage,
 						...(since && { since: since.toISOString() }),
 						state: "all",
