@@ -121,7 +121,7 @@ describe(addAcceptedIssues, () => {
 		"adds an issue when it has the %s label out of multiple bug labels",
 		(label) => {
 			const add = vi.fn();
-			const issue = createStubIssue({ labels: [label] });
+			const issue = createStubIssue({ labels: ["unrelated", label] });
 
 			addAcceptedIssues(
 				[issue],
