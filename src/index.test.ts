@@ -22,6 +22,7 @@ const mockRequest = (url: string) => {
 			return {
 				data: [
 					{
+						body: "Co-authored-by: @merged-pull-user",
 						labels: ["type: bug"],
 						number: 111,
 						user: {
@@ -101,17 +102,20 @@ describe("end-to-end", () => {
 
 		expect(actual).toMatchInlineSnapshot(`
 			{
-			  "accepted-issue-user": {
+			  "Accepted-Issue-User": {
 			    "bug": [
 			      111,
 			    ],
 			  },
-			  "issue-event-user": {
+			  "Issue-Event-User": {
 			    "maintenance": [
 			      222,
 			    ],
 			  },
-			  "merged-pull-user": {
+			  "Merged-Pull-User": {
+			    "bug": [
+			      111,
+			    ],
 			    "code": [
 			      333,
 			    ],
@@ -127,6 +131,6 @@ describe("end-to-end", () => {
 			repo: "test-repository",
 		});
 
-		expect(actual).toMatchObject({ "accepted-issue-user": { bug: [111] } });
+		expect(actual).toMatchObject({ "Accepted-Issue-User": { bug: [111] } });
 	});
 });

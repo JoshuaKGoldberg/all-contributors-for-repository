@@ -32,6 +32,11 @@ export async function collect(
 	// 2. Process individual contributors from those events
 	const contributors = processContributors(issueEvents, repoEvents, options);
 
+	// Co-authors' logins are typed by hand, so casings from the API are preferred
+	for (const { user } of [...acceptedIssues, ...mergedPulls]) {
+		contributors.recordLogin(user?.login);
+	}
+
 	// 3. Add additional contributors based on issues and pulls
 	addAcceptedIssues(Object.values(acceptedIssues), contributors, options);
 	await addMergedPulls(mergedPulls, contributors, octokit);
