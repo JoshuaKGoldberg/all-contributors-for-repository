@@ -7,6 +7,10 @@ const defaultOptions = {
 		/^github-actions$/i,
 		/^renovate$/i,
 	],
+	issueTypeBug: "Bug",
+	issueTypeDocs: [],
+	issueTypeIdeas: "Feature",
+	issueTypeTool: [],
 	labelAcceptingPrs: "status: accepting prs",
 	labelTypeBug: "type: bug",
 	labelTypeDocs: "type: documentation",
@@ -17,6 +21,10 @@ const defaultOptions = {
 export interface AllContributorsForRepositoryOptions {
 	auth?: string;
 	ignoredLogins: RegExp[];
+	issueTypeBug: string[];
+	issueTypeDocs: string[];
+	issueTypeIdeas: string[];
+	issueTypeTool: string[];
 	labelAcceptingPrs: string[];
 	labelTypeBug: string[];
 	labelTypeDocs: string[];
@@ -37,6 +45,26 @@ export interface RawAllContributorsForRepositoryOptions {
 	 * Regular expressions for usernames to ignore commits from, such as bot users.
 	 */
 	ignoredLogins?: RegExp[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for a bug, in addition to `labelTypeBug`.
+	 */
+	issueTypeBug?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for documentation, in addition to `labelTypeDocs`.
+	 */
+	issueTypeDocs?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for a feature, in addition to `labelTypeIdeas`.
+	 */
+	issueTypeIdeas?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for tooling, in addition to `labelTypeTool`.
+	 */
+	issueTypeTool?: string | string[];
 
 	/**
 	 * Label(s) to indicate an issue is accepting pull requests.
@@ -86,6 +114,18 @@ export function fillInOptions(
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? defaultOptions.ignoredLogins,
+		issueTypeBug: toArray(
+			rawOptions.issueTypeBug ?? defaultOptions.issueTypeBug,
+		),
+		issueTypeDocs: toArray(
+			rawOptions.issueTypeDocs ?? defaultOptions.issueTypeDocs,
+		),
+		issueTypeIdeas: toArray(
+			rawOptions.issueTypeIdeas ?? defaultOptions.issueTypeIdeas,
+		),
+		issueTypeTool: toArray(
+			rawOptions.issueTypeTool ?? defaultOptions.issueTypeTool,
+		),
 		labelAcceptingPrs: toArray(
 			rawOptions.labelAcceptingPrs ?? defaultOptions.labelAcceptingPrs,
 		),

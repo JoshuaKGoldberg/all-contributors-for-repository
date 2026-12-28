@@ -20,6 +20,14 @@ describe(fillInOptions, () => {
 			    /\\^github-actions\\$/i,
 			    /\\^renovate\\$/i,
 			  ],
+			  "issueTypeBug": [
+			    "Bug",
+			  ],
+			  "issueTypeDocs": [],
+			  "issueTypeIdeas": [
+			    "Feature",
+			  ],
+			  "issueTypeTool": [],
 			  "labelAcceptingPrs": [
 			    "status: accepting prs",
 			  ],
@@ -59,6 +67,14 @@ describe(fillInOptions, () => {
 			  "ignoredLogins": [
 			    /abc/i,
 			  ],
+			  "issueTypeBug": [
+			    "Bug",
+			  ],
+			  "issueTypeDocs": [],
+			  "issueTypeIdeas": [
+			    "Feature",
+			  ],
+			  "issueTypeTool": [],
 			  "labelAcceptingPrs": [
 			    "fake-label-accepting-prs",
 			  ],
@@ -99,5 +115,31 @@ describe(fillInOptions, () => {
 		const actual = fillInOptions({ ...labels, owner, repo });
 
 		expect(actual).toMatchObject(labels);
+	});
+
+	it("keeps empty arrays of issue types when raw options provide them", () => {
+		const issueTypes = { issueTypeBug: [], issueTypeIdeas: [] };
+
+		const actual = fillInOptions({ ...issueTypes, owner, repo });
+
+		expect(actual).toMatchObject(issueTypes);
+	});
+
+	it("converts issue types to arrays when raw options provide them", () => {
+		const actual = fillInOptions({
+			issueTypeBug: "Defect",
+			issueTypeDocs: "Docs",
+			issueTypeIdeas: ["Enhancement", "Idea"],
+			issueTypeTool: "Tooling",
+			owner,
+			repo,
+		});
+
+		expect(actual).toMatchObject({
+			issueTypeBug: ["Defect"],
+			issueTypeDocs: ["Docs"],
+			issueTypeIdeas: ["Enhancement", "Idea"],
+			issueTypeTool: ["Tooling"],
+		});
 	});
 });
