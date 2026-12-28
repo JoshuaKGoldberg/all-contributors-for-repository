@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.1.1...1.2.0) (2026-12-28)
+
+### Features
+
+- add options for matching issue types ([#1467](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1467)) ([454f631](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/commit/454f6317e5882b9cd050f2eedc968b40e35c3cdf)), closes [#1436](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/issues/1436)
+
 ## [1.1.1](https://github.com/JoshuaKGoldberg/all-contributors-for-repository/compare/1.1.0...1.1.1) (2026-12-24)
 
 ### Bug Fixes
