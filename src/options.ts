@@ -17,6 +17,10 @@ const defaultOptions = {
 export interface AllContributorsForRepositoryOptions {
 	auth?: string;
 	ignoredLogins: RegExp[];
+	issueTypeBug: string[];
+	issueTypeDocs: string[];
+	issueTypeIdeas: string[];
+	issueTypeTool: string[];
 	labelAcceptingPrs: string[];
 	labelTypeBug: string[];
 	labelTypeDocs: string[];
@@ -37,6 +41,26 @@ export interface RawAllContributorsForRepositoryOptions {
 	 * Regular expressions for usernames to ignore commits from, such as bot users.
 	 */
 	ignoredLogins?: RegExp[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for a bug, in addition to `labelTypeBug`.
+	 */
+	issueTypeBug?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for documentation, in addition to `labelTypeDocs`.
+	 */
+	issueTypeDocs?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for a feature, in addition to `labelTypeIdeas`.
+	 */
+	issueTypeIdeas?: string | string[];
+
+	/**
+	 * Issue type(s) to indicate an issue is for tooling, in addition to `labelTypeTool`.
+	 */
+	issueTypeTool?: string | string[];
 
 	/**
 	 * Label(s) to indicate an issue is accepting pull requests.
@@ -86,6 +110,10 @@ export function fillInOptions(
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? defaultOptions.ignoredLogins,
+		issueTypeBug: toArray(rawOptions.issueTypeBug ?? []),
+		issueTypeDocs: toArray(rawOptions.issueTypeDocs ?? []),
+		issueTypeIdeas: toArray(rawOptions.issueTypeIdeas ?? []),
+		issueTypeTool: toArray(rawOptions.issueTypeTool ?? []),
 		labelAcceptingPrs: toArray(
 			rawOptions.labelAcceptingPrs ?? defaultOptions.labelAcceptingPrs,
 		),

@@ -86,6 +86,10 @@ It additionally allows for the following optional options.
 - `auth` _(`string`)_: GitHub auth token to query the API with, if necessary for private repositories and/or to avoid rate limiting.
 - `ignoredLogins` _(`RegExp[]`)_: Regular expressions for usernames to ignore commits from, such as bot users.
   - Default: `[/\[bot\]$/i, /^allcontributors$/i, /^copilot$/i, /^dependabot$/i, /^renovate$/i]`
+- `issueTypeBug` _(`string | string[]`)_: [Issue type(s)](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization) to indicate an issue is for a bug.
+- `issueTypeDocs` _(`string | string[]`)_: Issue type(s) to indicate an issue is for documentation.
+- `issueTypeIdeas` _(`string | string[]`)_: Issue type(s) to indicate an issue is for a feature.
+- `issueTypeTool` _(`string | string[]`)_: Issue type(s) to indicate an issue is for tooling.
 - `labelAcceptingPrs` _(`string | string[]`)_: Label(s) to indicate an issue is accepting pull requests.
 - `labelTypeBug` _(`string | string[]`)_: Label(s) to indicate an issue is for a bug.
 - `labelTypeDocs` _(`string | string[]`)_: Label(s) to indicate an issue is for documentation.
@@ -112,6 +116,18 @@ getAllContributorsForRepository({
 
 Each `label*` option can be given an array to match issues that have any of those labels.
 An empty array matches no issues.
+
+The `issueType*` options work the same way for GitHub's issue types, and don't match any issues by default.
+An issue only needs to match one of a contribution's `issueType*` or `labelType*` options, along with one of the `labelAcceptingPrs` labels:
+
+```ts
+getAllContributorsForRepository({
+	issueTypeBug: "Bug",
+	issueTypeIdeas: ["Feature", "Idea"],
+	owner: "JoshuaKGoldberg",
+	repo: "create-typescript-app",
+});
+```
 
 ## Development
 

@@ -9,7 +9,8 @@ export function addAcceptedIssues(
 	contributors: Pick<ContributorsCollection, "add">,
 	options: Pick<
 		AllContributorsForRepositoryOptions,
-		`labelType${string}` & keyof AllContributorsForRepositoryOptions
+		`${"issue" | "label"}Type${string}` &
+			keyof AllContributorsForRepositoryOptions
 	>,
 ) {
 	for (const acceptedIssue of acceptedIssues) {
@@ -17,17 +18,22 @@ export function addAcceptedIssues(
 			typeof label === "string" ? label : label.name,
 		);
 
-		for (const [labelTypes, contribution] of [
-			// 🐛 `bug`: anybody who filed an issue labeled as accepting PRs and a bug
-			[options.labelTypeBug, "bug"],
-			// - 📖 `doc`: authors of merged PRs that address issues labeled as docs
-			[options.labelTypeDocs, "doc"],
-			// 💡 `ideas`: anybody who filed an issue labeled as accepting PRs and a feature
-			[options.labelTypeIdeas, "ideas"],
-			// - 🔧 `tool`: authors of merged PRs that address issues labeled as tooling
-			[options.labelTypeTool, "tool"],
+		const issueType = acceptedIssue.type?.name;
+
+		for (const [labelTypes, issueTypes, contribution] of [
+			// 🐛 `bug`: anybody who filed an issue labeled as accepting PRs that is a bug
+			[options.labelTypeBug, options.issueTypeBug, "bug"],
+			// - 📖 `doc`: authors of merged PRs that address issues for docs
+			[options.labelTypeDocs, options.issueTypeDocs, "doc"],
+			// 💡 `ideas`: anybody who filed an issue labeled as accepting PRs that is a feature
+			[options.labelTypeIdeas, options.issueTypeIdeas, "ideas"],
+			// - 🔧 `tool`: authors of merged PRs that address issues for tooling
+			[options.labelTypeTool, options.issueTypeTool, "tool"],
 		] as const) {
-			if (!labelTypes.some((labelType) => labels.includes(labelType))) {
+			if (
+				!labelTypes.some((labelType) => labels.includes(labelType)) &&
+				!(issueType && issueTypes.includes(issueType))
+			) {
 				continue;
 			}
 

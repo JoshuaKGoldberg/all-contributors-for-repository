@@ -4,6 +4,10 @@ import { AcceptedIssue } from "../collecting/collectAcceptedIssues.ts";
 import { addAcceptedIssues } from "./addAcceptedIssues.ts";
 
 const options = {
+	issueTypeBug: ["issueTypeBug"],
+	issueTypeDocs: ["issueTypeDocs"],
+	issueTypeIdeas: ["issueTypeIdeas"],
+	issueTypeTool: ["issueTypeTool"],
 	labelTypeBug: ["labelTypeBug"],
 	labelTypeDocs: ["labelTypeDocs"],
 	labelTypeIdeas: ["labelTypeIdeas"],
@@ -23,13 +27,17 @@ vi.mock("description-to-co-authors", () => ({
 	},
 }));
 
-const createStubIssue = ({ body, labels }: Partial<AcceptedIssue>) =>
+const createStubIssue = ({ body, labels = [], type }: Partial<AcceptedIssue>) =>
 	({
 		body,
 		labels,
 		number: 0,
+		type,
 		user: { login },
 	}) as AcceptedIssue;
+
+const createStubType = (name: string) =>
+	({ name }) as NonNullable<AcceptedIssue["type"]>;
 
 describe(addAcceptedIssues, () => {
 	it("adds an issue when it has a bug label", () => {
@@ -154,6 +162,63 @@ describe(addAcceptedIssues, () => {
 
 		expect(add).not.toHaveBeenCalled();
 	});
+
+	it.each([
+		["issueTypeBug", "bug"],
+		["issueTypeDocs", "doc"],
+		["issueTypeIdeas", "ideas"],
+		["issueTypeTool", "tool"],
+	])("adds an issue when it has the %s issue type", (name, contribution) => {
+		const add = vi.fn();
+		const issue = createStubIssue({ type: createStubType(name) });
+
+		addAcceptedIssues([issue], { add }, options);
+
+		expect(add).toHaveBeenCalledExactlyOnceWith(
+			login,
+			issue.number,
+			contribution,
+		);
+	});
+
+	it("adds an issue only once when both its label and issue type match", () => {
+		const add = vi.fn();
+		const issue = createStubIssue({
+			labels: options.labelTypeBug,
+			type: createStubType("issueTypeBug"),
+		});
+
+		addAcceptedIssues([issue], { add }, options);
+
+		expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "bug");
+	});
+
+	it("adds an issue under each contribution when its label and issue type match different ones", () => {
+		const add = vi.fn();
+		const issue = createStubIssue({
+			labels: options.labelTypeDocs,
+			type: createStubType("issueTypeBug"),
+		});
+
+		addAcceptedIssues([issue], { add }, options);
+
+		expect(add.mock.calls).toEqual([
+			[login, issue.number, "bug"],
+			[login, issue.number, "doc"],
+		]);
+	});
+
+	it.each([null, undefined, createStubType("other")])(
+		"doesn't add an issue when its issue type is %j",
+		(type) => {
+			const add = vi.fn();
+			const issue = createStubIssue({ type });
+
+			addAcceptedIssues([issue], { add }, options);
+
+			expect(add).not.toHaveBeenCalled();
+		},
+	);
 
 	it("doesn't add an issue when it has an unrelated label", () => {
 		const add = vi.fn();
