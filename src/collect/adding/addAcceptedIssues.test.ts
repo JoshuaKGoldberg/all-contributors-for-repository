@@ -181,6 +181,22 @@ describe(addAcceptedIssues, () => {
 		);
 	});
 
+	it.each(["Bug", "Regression"])(
+		"adds an issue when it has the %s issue type out of multiple bug issue types",
+		(name) => {
+			const add = vi.fn();
+			const issue = createStubIssue({ type: createStubType(name) });
+
+			addAcceptedIssues(
+				[issue],
+				{ add },
+				{ ...options, issueTypeBug: ["Bug", "Regression"] },
+			);
+
+			expect(add).toHaveBeenCalledExactlyOnceWith(login, issue.number, "bug");
+		},
+	);
+
 	it("adds an issue only once when both its label and issue type match", () => {
 		const add = vi.fn();
 		const issue = createStubIssue({

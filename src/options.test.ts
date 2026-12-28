@@ -112,16 +112,18 @@ describe(fillInOptions, () => {
 	it("converts issue types to arrays when raw options provide them", () => {
 		const actual = fillInOptions({
 			issueTypeBug: "Bug",
+			issueTypeDocs: "Docs",
 			issueTypeIdeas: ["Feature", "Idea"],
+			issueTypeTool: "Tooling",
 			owner,
 			repo,
 		});
 
 		expect(actual).toMatchObject({
 			issueTypeBug: ["Bug"],
-			issueTypeDocs: [],
+			issueTypeDocs: ["Docs"],
 			issueTypeIdeas: ["Feature", "Idea"],
-			issueTypeTool: [],
+			issueTypeTool: ["Tooling"],
 		});
 	});
 });
