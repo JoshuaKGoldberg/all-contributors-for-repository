@@ -122,6 +122,7 @@ Each `label*` option can be given an array to match issues that have any of thos
 An empty array matches no issues.
 
 The `issueType*` options work the same way for GitHub's issue types.
+To not detect a contribution from issues at all, set both its `issueType*` and `labelType*` options to `[]`.
 An issue only needs to match one of a contribution's `issueType*` or `labelType*` options, along with one of the `labelAcceptingPrs` labels:
 
 ```ts
