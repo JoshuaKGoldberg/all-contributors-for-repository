@@ -47,11 +47,11 @@ console.log(contributors);
 
 The types of contributions detected from the GitHub API are:
 
-- 🐛 `bug`: anybody who filed an issue labeled as accepting PRs and a bug _(see [Options](#options))_
-- 📖 `doc`: authors of merged PRs that address issues labeled as accepting PRs and docs _(see [Options](#options))_
+- 🐛 `bug`: anybody who filed an issue labeled as accepting PRs that is a bug _(see [Options](#options))_
+- 📖 `doc`: authors of merged PRs that address issues labeled as accepting PRs that are for docs _(see [Options](#options))_
 - 🚧 `maintenance`: adding labels to issues and PRs, and merging PRs
 - 👀 `review`: submitting a review for a PR
-- 🔧 `tool`: authors of merged PRs that address issues labeled as accepting PRs and tooling _(see [Options](#options))_
+- 🔧 `tool`: authors of merged PRs that address issues labeled as accepting PRs that are for tooling _(see [Options](#options))_
 
 Additionally, based on PR [conventional commit titles](https://www.conventionalcommits.org/en/v1.0.0/#summary) in the [Angular convention](https://github.com/angular/angular/blob/22b96b9/CONTRIBUTING.md#type), for all PR authors and co-authors:
 
@@ -86,7 +86,7 @@ It additionally allows for the following optional options.
 - `auth` _(`string`)_: GitHub auth token to query the API with, if necessary for private repositories and/or to avoid rate limiting.
 - `ignoredLogins` _(`RegExp[]`)_: Regular expressions for usernames to ignore commits from, such as bot users.
   - Default: `[/\[bot\]$/i, /^allcontributors$/i, /^copilot$/i, /^dependabot$/i, /^renovate$/i]`
-- `issueTypeBug` _(`string | string[]`)_: [Issue type(s)](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types-in-an-organization) to indicate an issue is for a bug.
+- `issueTypeBug` _(`string | string[]`)_: [Issue type(s)](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/managing-issue-types) to indicate an issue is for a bug.
 - `issueTypeDocs` _(`string | string[]`)_: Issue type(s) to indicate an issue is for documentation.
 - `issueTypeIdeas` _(`string | string[]`)_: Issue type(s) to indicate an issue is for a feature.
 - `issueTypeTool` _(`string | string[]`)_: Issue type(s) to indicate an issue is for tooling.
