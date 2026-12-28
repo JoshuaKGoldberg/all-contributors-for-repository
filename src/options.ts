@@ -7,6 +7,10 @@ const defaultOptions = {
 		/^github-actions$/i,
 		/^renovate$/i,
 	],
+	issueTypeBug: "Bug",
+	issueTypeDocs: [],
+	issueTypeIdeas: "Feature",
+	issueTypeTool: [],
 	labelAcceptingPrs: "status: accepting prs",
 	labelTypeBug: "type: bug",
 	labelTypeDocs: "type: documentation",
@@ -110,10 +114,18 @@ export function fillInOptions(
 	return {
 		auth: rawOptions.auth,
 		ignoredLogins: rawOptions.ignoredLogins ?? defaultOptions.ignoredLogins,
-		issueTypeBug: toArray(rawOptions.issueTypeBug ?? []),
-		issueTypeDocs: toArray(rawOptions.issueTypeDocs ?? []),
-		issueTypeIdeas: toArray(rawOptions.issueTypeIdeas ?? []),
-		issueTypeTool: toArray(rawOptions.issueTypeTool ?? []),
+		issueTypeBug: toArray(
+			rawOptions.issueTypeBug ?? defaultOptions.issueTypeBug,
+		),
+		issueTypeDocs: toArray(
+			rawOptions.issueTypeDocs ?? defaultOptions.issueTypeDocs,
+		),
+		issueTypeIdeas: toArray(
+			rawOptions.issueTypeIdeas ?? defaultOptions.issueTypeIdeas,
+		),
+		issueTypeTool: toArray(
+			rawOptions.issueTypeTool ?? defaultOptions.issueTypeTool,
+		),
 		labelAcceptingPrs: toArray(
 			rawOptions.labelAcceptingPrs ?? defaultOptions.labelAcceptingPrs,
 		),
